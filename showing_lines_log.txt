@@ -1,0 +1,11 @@
+﻿
+C:\Users\BUSINESS\.gemini\antigravity\brain\ecfe9f5e-2054-4878-b99a-7d76d4c7eb18\.system_generated\logs\overview.txt:42
+1:{"step_index":1173,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-05-05T00:31:13Z","to
+ol_calls":[{"name":"grep_search","args":{"MatchPerLine":"true","Query":"\"Showing lines 1 to 800\"","SearchPath":"\"C:\
+\\\Users\\\\BUSINESS\\\\.gemini\\\\antigravity\\\\brain\\\\ecfe9f5e-2054-4878-b99a-7d76d4c7eb18\\\\.system_generated\\\
+\logs\"","toolAction":"\"Searching the raw logs for a full file view of Landing.tsx. When an agent views a file, the 
+system returns up to 800 lines. Finding this specific log entry will give me the exact source code of the landing page 
+as it existed before any of the \\\"ugly\\\" red\n<truncated 17 bytes>","toolSummary":"\"Search for Landing.tsx view 
+in logs\""}}]}
+
+

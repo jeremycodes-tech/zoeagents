@@ -1,0 +1,6 @@
+﻿
+src\pages\Landing.tsx:55:  const heroRef = useRef<HTMLDivElement>(null);
+src\pages\Landing.tsx:57:    target: heroRef,
+src\pages\Landing.tsx:124:      {/* Hero Section */}
+
+

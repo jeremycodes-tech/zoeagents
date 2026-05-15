@@ -1,0 +1,199 @@
+﻿
+> my-app@0.0.0 lint
+> eslint .
+
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\AuthLayout.tsx
+  122:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\AuthLayout.tsx:122:7
+  120 |   useEffect(() => {
+  121 |     if (isCollapsed) {
+> 122 |       setIsResizing(false);
+      |       ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  123 |     }
+  124 |   }, [isCollapsed]);
+  125 |  react-hooks/set-state-in-effect
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\MainLayout.tsx
+  25:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\OnboardingModal.tsx
+  27:14  error  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\PerformanceChart.tsx
+  4:9   error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  7:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\ui\badge.tsx
+  46:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\ui\button-group.tsx
+  82:3  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\ui\button.tsx
+  62:18  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\ui\form.tsx
+  159:3  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\ui\navigation-menu.tsx
+  167:3  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\ui\sidebar.tsx
+  611:26  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\ui\sidebar.tsx:611:26
+  609 |   // Random width between 50 to 90%.
+  610 |   const width = React.useMemo(() => {
+> 611 |     return `${Math.floor(Math.random() * 40) + 50}%`
+      |                          ^^^^^^^^^^^^^ Cannot call impure function
+  612 |   }, [])
+  613 |
+  614 |   return (  react-hooks/purity
+  725:3   error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-refresh/only-export-components
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\components\ui\toggle.tsx
+  45:18  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\hooks\useAuth.ts
+  16:5  error    Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. The inferred dependencies did not match the manually specified dependencies, which could cause the value to change more or less frequently than expected. The inferred dependency was `logout`, but the source dependencies were [user, isLoaded, signOut, navigate]. Inferred different dependency than source.
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\hooks\useAuth.ts:16:5
+  14 |
+  15 |   return useMemo(
+> 16 |     () => ({
+     |     ^^^^^^^^
+> 17 |       user: user ? {
+     | ^^^^^^^^^^^^^^^^^^^^
+> 18 |         id: user.id,
+     ΓÇª
+     | ^^^^^^^^^^^^^^^^^^^^
+> 28 |       },
+     | ^^^^^^^^^^^^^^^^^^^^
+> 29 |     }),
+     | ^^^^^^^ Could not preserve existing manual memoization
+  30 |     [user, isLoaded, signOut, navigate],
+  31 |   );
+  32 | }  react-hooks/preserve-manual-memoization
+  30:5  warning  React Hook useMemo has a missing dependency: 'logout'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-hooks/exhaustive-deps
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\lib\data-service.ts
+  112:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  126:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  259:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  350:31  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\lib\whatsapp-service.ts
+  38:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  56:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\ClientDetail.tsx
+  25:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  46:14  error  'error' is defined but never used         @typescript-eslint/no-unused-vars
+  59:14  error  'error' is defined but never used         @typescript-eslint/no-unused-vars
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\ClientForm.tsx
+  61:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  62:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  99:14  error  'error' is defined but never used         @typescript-eslint/no-unused-vars
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\Clients.tsx
+   26:42  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+   30:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\Clients.tsx:30:5
+  28 |
+  29 |   useEffect(() => {
+> 30 |     setIsLoading(true);
+     |     ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  31 |     dataService.listClients({ search, status: activeTab }).then(data => {
+  32 |       setClients(data);
+  33 |       setIsLoading(false);  react-hooks/set-state-in-effect
+  132:40  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\Dashboard.tsx
+   41:28  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   42:25  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   43:30  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   65:60  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   70:36  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   72:72  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   73:41  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   94:6   warning  React Hook useEffect has a missing dependency: 'fetchStats'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  153:64  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  424:43  error    Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\Home.tsx
+  16:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\Home.tsx:16:9
+  14 |         navigate("/dashboard", { replace: true });
+  15 |       } else {
+> 16 |         setShowLanding(true);
+     |         ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  17 |       }
+  18 |     }
+  19 |   }, [user, isLoading, navigate]);  react-hooks/set-state-in-effect
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\NotificationsPage.tsx
+  25:54  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  31:37  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  55:18  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\NotificationsPage.tsx:55:18
+  53 |
+  54 |   const getRelativeTime = (date: string) => {
+> 55 |     const diff = Date.now() - new Date(date).getTime();
+     |                  ^^^^^^^^^^ Cannot call impure function
+  56 |     const hours = Math.floor(diff / 3600000);
+  57 |     if (hours < 1) return "Just now";
+  58 |     if (hours < 24) return `${hours}h ago`;  react-hooks/purity
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\Reminders.tsx
+  28:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\src\pages\Settings.tsx
+   40:6   warning  React Hook useEffect has a missing dependency: 'user.fullName'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   54:14  error    'error' is defined but never used                                                                                 @typescript-eslint/no-unused-vars
+  180:28  error    'e' is defined but never used                                                                                     @typescript-eslint/no-unused-vars
+
+C:\Users\BUSINESS\Desktop\Kimi_Agent_ZOEΣ┐¥ΘÖ⌐Σ╗úτÉåApp\app\supabase\functions\shadow-briefing\index.ts
+   1:1   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   3:1   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   6:1   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   8:1   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  10:1   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  13:14  error  'req' is defined but never used                                                                                      @typescript-eslint/no-unused-vars
+  15:5   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  17:5   error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  40:55  error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  49:52  error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  99:19  error  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+
+Γ£û 59 problems (56 errors, 3 warnings)
+
